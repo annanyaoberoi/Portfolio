@@ -3,6 +3,7 @@ import HUDPanel from '../components/HUDPanel'
 import { Eyebrow } from '../components/SectionHeading'
 import GlowButton from '../components/GlowButton'
 import DecryptText from '../components/DecryptText'
+import ProjectBanner from '../components/ProjectBanner'
 import { getNextProject, getProject } from '../data/projects'
 
 export default function ProjectDetail() {
@@ -52,11 +53,9 @@ export default function ProjectDetail() {
         </div>
       </HUDPanel>
 
-      {/* Screenshot / demo placeholder */}
-      <div className="hud-stripes mt-8 flex aspect-video items-center justify-center rounded border border-neon/25 md:aspect-[16/8]">
-        <div className="px-6 text-center font-mono text-xs text-dim">
-          [ HERO SCREENSHOT / DEMO LOOP — {proj.name} ]
-        </div>
+      {/* Project banner art */}
+      <div className="mt-8 aspect-video overflow-hidden rounded border border-neon/25 md:aspect-[16/8]">
+        <ProjectBanner project={proj} />
       </div>
 
       {/* Objectives + Impact */}
@@ -82,12 +81,16 @@ export default function ProjectDetail() {
             </div>
           ))}
           <div className="mt-auto flex flex-wrap gap-3 pt-4">
-            <GlowButton href={proj.demo} variant="solid" size="sm" target="_blank" rel="noreferrer">
-              LIVE DEMO ↗
-            </GlowButton>
-            <GlowButton href={proj.repo} variant="outline" size="sm" target="_blank" rel="noreferrer">
-              CODE REPO ↗
-            </GlowButton>
+            {proj.demo && (
+              <GlowButton href={proj.demo} variant="solid" size="sm" target="_blank" rel="noreferrer">
+                LIVE DEMO ↗
+              </GlowButton>
+            )}
+            {proj.repo && (
+              <GlowButton href={proj.repo} variant="outline" size="sm" target="_blank" rel="noreferrer">
+                CODE REPO ↗
+              </GlowButton>
+            )}
           </div>
         </HUDPanel>
       </div>

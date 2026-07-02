@@ -1,45 +1,109 @@
 // Mission-file project data. Add/edit projects here — pages render from this list.
-// `featured: true` projects appear on /projects. Detail copy (objectives/process/
-// results) was expanded from resume bullets — review and adjust freely.
-// TODO: replace '#' demo/repo links with real URLs.
+// `featured: true` projects appear on /projects. `banner` selects a custom SVG
+// banner from src/components/ProjectBanner.jsx; projects without one fall back
+// to the striped placeholder with `imgLabel`. Set `demo`/`repo` to null to hide
+// that button on the detail page.
 
 export const projects = [
   {
-    slug: 'web-app-vulnerability-assessment',
+    slug: 'promptshield',
     num: '01',
+    name: 'PROMPTSHIELD',
+    subtitle: 'LLM Security Gateway',
+    featured: true,
+    banner: 'promptshield',
+    difficulty: 'CRITICAL 9.1',
+    diffColor: '#FF5C5C',
+    pitch:
+      'Cloudflare for LLMs — a layer between an app and its model that inspects every prompt and response in real time to block prompt injection, jailbreaks, and data exfiltration.',
+    tech: ['Python', 'LLM Security', 'OWASP'],
+    imgLabel: 'GATEWAY PIPELINE — prompt inspection flow',
+    role: 'Solo builder',
+    stack: 'Python, gateway middleware, demo shopbot app',
+    status: 'IN PROGRESS — ACTIVE DEV',
+    objectives: [
+      'Sit between the app and the model: inspect every prompt and response in real time',
+      'Block prompt injection, jailbreaks, and data exfiltration before they reach the LLM or the user',
+      'Prove the layer against a realistic target — a demo shopbot wired through the gateway',
+    ],
+    process:
+      'Started from the threat model, not the code — documented attack patterns and OWASP LLM risks first (THREAT_MODEL.md, attack_notes.md), then built the gateway middleware that filters traffic in both directions. A sample shopbot app runs behind the shield to test real attack payloads against it.',
+    results: [
+      'Working Python gateway inspecting prompts and responses in both directions',
+      'Threat model and attack-pattern notes maintained alongside the code',
+      'Live testbed: demo shopbot app running behind the shield',
+    ],
+    demo: null,
+    repo: 'https://github.com/annanyaoberoi/PromptShield',
+  },
+  {
+    slug: 'wazuh-siem-homelab',
+    num: '02',
+    name: 'WATCHTOWER',
+    subtitle: 'Wazuh SIEM Homelab',
+    featured: true,
+    banner: 'wazuh',
+    difficulty: 'HIGH 8.5',
+    diffColor: '#FFC15E',
+    pitch:
+      'Full SIEM deployment on a local network — bare-metal and VM configurations, threat hunting, MITRE ATT&CK mapping, and compliance monitoring, the way a real SOC runs it.',
+    tech: ['Wazuh', 'MITRE ATT&CK', 'DQL'],
+    imgLabel: 'SOC DASHBOARD — alerts, hunts, compliance',
+    role: 'Solo operator (built on AAI internship experience)',
+    stack: 'Wazuh v4.14.1, VirtualBox OVA, Windows 11 agent, DQL',
+    status: 'LIVE — MONITORING',
+    objectives: [
+      'Deploy Wazuh in two configurations: a bare-metal server and a VirtualBox OVA virtual machine',
+      'Monitor a real endpoint with real-time alert analysis across severity levels',
+      'Hunt threats with DQL queries and map findings to MITRE ATT&CK techniques',
+    ],
+    process:
+      'Stood up the full SIEM twice — bare metal and OVA — with a Windows 11 agent reporting in. Ran active threat hunts via DQL (authentication failures, agent tampering, audit-log clearing — a classic evasion move), mapped detections to MITRE ATT&CK tactics, and ran CIS benchmark and PCI DSS compliance scans against the endpoint.',
+    results: [
+      'End-to-end SIEM operation: endpoint monitoring, alert triage, threat hunting',
+      'Detections mapped across defense evasion, privilege escalation, and persistence tactics',
+      'CIS benchmark and PCI DSS compliance monitoring — core SOC-analyst workflows',
+    ],
+    demo: null,
+    repo: 'https://github.com/annanyaoberoi/wazuh_siem_homelab',
+  },
+  {
+    slug: 'web-app-vulnerability-assessment',
+    num: '03',
     name: 'VULNSCOPE',
     subtitle: 'Web Application Vulnerability Assessment',
     featured: true,
+    banner: 'vulnscope',
     difficulty: 'HIGH 8.1',
     diffColor: '#FFC15E',
     pitch:
-      'Flask web app built, attacked, and hardened — full OWASP ZAP assessment with documented findings.',
+      'Secure coding practices proven under fire — a Flask app built defensively, then assessed with OWASP ZAP and every residual alert triaged.',
     tech: ['Python', 'Flask', 'OWASP ZAP'],
     imgLabel: 'ZAP SCAN REPORT — alerts triaged by risk level',
     role: 'Solo builder & assessor',
-    stack: 'Python, Flask, OWASP ZAP, HTML',
+    stack: 'Python, Flask, MySQL-backed auth, OWASP ZAP',
     status: 'COMPLETE — REPORT FILED',
     objectives: [
-      'Build a Flask web application with login functionality as a realistic attack surface',
-      'Run automated + manual vulnerability scans with OWASP ZAP',
-      'Document findings the way a security team would consume them',
+      'Build a Flask web app with login functionality using secure coding practices from the start',
+      'Run a full OWASP ZAP vulnerability assessment against it',
+      'Triage every alert — separate real risk from scanner noise',
     ],
     process:
-      'Built the target app first — login flow, session handling, form inputs — then turned OWASP ZAP on it with spidering and active scanning. Triaged every alert in the scan report, separated true positives from noise, and wrote up each finding with its risk level and remediation.',
+      'Built the target app defensively — parameterized queries, session handling — then turned OWASP ZAP on it with spidering and active scanning. Analyzed the full scan report: the SQL-injection alert proved a false positive against the parameterized queries, and low-confidence CSP/CSRF alerts were documented as non-exploitable.',
     results: [
-      'Full vulnerability assessment executed across the app surface',
-      'Findings documented with severity ratings and fixes',
-      'Hands-on OWASP methodology, from recon to report',
+      'Practical vulnerability assessment executed end to end with OWASP ZAP',
+      'Residual alerts triaged — a case study in the limits of automated scanners',
+      'Findings documented with confidence levels and contextual analysis',
     ],
-    demo: '#',
-    repo: '#',
+    demo: null,
+    repo: 'https://github.com/annanyaoberoi/Security_project',
   },
   {
     slug: 'smart-parking-allocation',
-    num: '02',
+    num: '04',
     name: 'GRIDLOCK',
     subtitle: 'Smart Parking Allocation System',
-    featured: true,
+    featured: false,
     difficulty: 'MEDIUM 6.4',
     diffColor: '#3DF58C',
     pitch:
@@ -61,15 +125,15 @@ export const projects = [
       'Optimized route selection with hand-rolled Dijkstra',
       'Core DSA — graphs, priority scans, matrices — applied to a physical problem',
     ],
-    demo: '#',
-    repo: '#',
+    demo: null,
+    repo: null,
   },
   {
     slug: 'fake-news-detection',
-    num: '03',
+    num: '05',
     name: 'TRUTHSIEVE',
     subtitle: 'Fake News Detection System',
-    featured: true,
+    featured: false,
     difficulty: 'MEDIUM 5.8',
     diffColor: '#3DF58C',
     pitch:
@@ -91,12 +155,12 @@ export const projects = [
       'Full NLP pipeline: preprocessing → TF-IDF → model → evaluation',
       'Foundation for the AI & ML specialization coursework',
     ],
-    demo: '#',
-    repo: '#',
+    demo: null,
+    repo: null,
   },
   {
     slug: 'bank-management-system',
-    num: '04',
+    num: '06',
     name: 'LEDGERLOCK',
     subtitle: 'Bank Management System',
     featured: false,
@@ -121,12 +185,12 @@ export const projects = [
       'Real SQL schema design and query work',
       'Full-stack plumbing understood from socket to screen',
     ],
-    demo: '#',
-    repo: '#',
+    demo: null,
+    repo: null,
   },
   {
     slug: 'powerbi-analytics-dashboard',
-    num: '05',
+    num: '07',
     name: 'KPIRADAR',
     subtitle: 'Power BI Data Analytics Dashboard',
     featured: false,
@@ -151,8 +215,8 @@ export const projects = [
       'Dynamic slicing by category, trend, and customer pattern',
       'Data storytelling that non-analysts can navigate',
     ],
-    demo: '#',
-    repo: '#',
+    demo: null,
+    repo: null,
   },
 ]
 

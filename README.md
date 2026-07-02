@@ -35,8 +35,8 @@ The downloadable resume is `public/Annanya_Oberoi_Resume.pdf` — replace the fi
 
 ### TODO before going live
 
-- Replace `#` placeholder links in `projects.js` (demo/repo) and `profile.js` (GitHub).
-- Review project detail copy in `projects.js` — objectives/process/results were expanded from resume bullets.
+- Add repo/demo links for the non-featured projects in `projects.js` (currently `null`, which hides the buttons).
+- Review project detail copy in `projects.js` — objectives/process/results were expanded from resume bullets and repo READMEs.
 
 ## Accessibility & performance
 

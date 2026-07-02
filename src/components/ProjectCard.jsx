@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
 import { useIsTouch, useReducedMotion } from '../hooks/useMotionPrefs'
+import ProjectBanner from './ProjectBanner'
 
 const MAX_TILT = 4 // degrees, per design annotation
 
@@ -54,10 +55,8 @@ export default function ProjectCard({ project, index = 0 }) {
           to={`/projects/${project.slug}`}
           className="flex h-full flex-col overflow-hidden rounded border border-neon/20 bg-panel-deep/90 no-underline transition-[border-color,box-shadow] duration-200 group-hover:border-neon/60 group-hover:shadow-[0_12px_40px_rgba(61,245,140,0.15)]"
         >
-          <div className="hud-stripes flex aspect-[16/10] items-center justify-center border-b border-neon/20">
-            <div className="px-5 text-center font-mono text-[11px] text-dim">
-              [ {project.imgLabel} ]
-            </div>
+          <div className="aspect-[16/10] overflow-hidden border-b border-neon/20">
+            <ProjectBanner project={project} />
           </div>
           <div className="flex flex-1 flex-col gap-3 p-[22px]">
             <div className="flex items-center justify-between">

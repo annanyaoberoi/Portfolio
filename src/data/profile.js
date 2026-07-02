@@ -15,14 +15,14 @@ export const profile = {
   stats: [
     { value: '9.34', label: 'CGPA / 10' },
     { value: '6', label: 'CERTS EARNED' },
-    { value: '5', label: 'PROJECTS SHIPPED' },
+    { value: '7', label: 'PROJECTS SHIPPED' },
   ],
   email: 'annanyaoberoi1405@gmail.com',
   location: 'Delhi, India',
   resumePdf: '/Annanya_Oberoi_Resume.pdf',
   socials: [
     { label: 'LINKEDIN', url: 'https://linkedin.com/in/annanya-oberoi-1b56a8275' },
-    { label: 'GITHUB', url: '#' }, // TODO: add real GitHub profile URL
+    { label: 'GITHUB', url: 'https://github.com/annanyaoberoi' },
   ],
   footerLine: 'AO.SEC © 2026 — CONNECTION SECURE ▪ TLS 1.3',
 }
