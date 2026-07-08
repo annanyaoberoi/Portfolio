@@ -3,12 +3,12 @@
 // design tokens. Selected via `banner` key in src/data/projects.js; projects
 // without a banner get the striped placeholder with their imgLabel.
 
-const NEON = '#3DF58C'
-const AMBER = '#FFC15E'
-const RED = '#FF5C5C'
-const DIM = '#7C948A'
-const HEADING = '#EFF7F2'
-const PANEL = '#0A1410'
+const NEON = '#3EE0F0'
+const AMBER = '#C9A227'
+const RED = '#FF6B6B'
+const DIM = '#8A92A6'
+const HEADING = '#E8EAF2'
+const PANEL = '#101018'
 const MONO = "'IBM Plex Mono', monospace"
 
 const svgProps = {
@@ -40,12 +40,12 @@ function PromptShieldBanner() {
 
       {/* APP node */}
       <g fontFamily={MONO}>
-        <rect x="42" y="150" width="110" height="100" rx="4" fill="rgba(61,245,140,0.06)" stroke={NEON} strokeOpacity="0.5" />
+        <rect x="42" y="150" width="110" height="100" rx="4" fill="rgba(62,224,240,0.06)" stroke={NEON} strokeOpacity="0.5" />
         <text x="97" y="195" textAnchor="middle" fill={HEADING} fontSize="18" fontWeight="600">APP</text>
         <text x="97" y="220" textAnchor="middle" fill={DIM} fontSize="10">shopbot</text>
 
         {/* LLM node */}
-        <rect x="488" y="150" width="110" height="100" rx="4" fill="rgba(61,245,140,0.06)" stroke={NEON} strokeOpacity="0.5" />
+        <rect x="488" y="150" width="110" height="100" rx="4" fill="rgba(62,224,240,0.06)" stroke={NEON} strokeOpacity="0.5" />
         <text x="543" y="195" textAnchor="middle" fill={HEADING} fontSize="18" fontWeight="600">LLM</text>
         <text x="543" y="220" textAnchor="middle" fill={DIM} fontSize="10">model api</text>
 
@@ -54,7 +54,7 @@ function PromptShieldBanner() {
           <circle cx="320" cy="200" r="86" fill="none" stroke={AMBER} strokeOpacity="0.3" strokeDasharray="4 8" />
           <path
             d="M 320 130 L 372 152 L 372 210 Q 372 252 320 274 Q 268 252 268 210 L 268 152 Z"
-            fill="rgba(61,245,140,0.1)"
+            fill="rgba(62,224,240,0.1)"
             stroke={NEON}
             strokeWidth="2"
           />
@@ -110,7 +110,7 @@ function WazuhBanner() {
       <GridBase id="wz" />
       <g fontFamily={MONO}>
         {/* header strip */}
-        <rect x="0" y="0" width="640" height="44" fill="rgba(61,245,140,0.05)" />
+        <rect x="0" y="0" width="640" height="44" fill="rgba(62,224,240,0.05)" />
         <line x1="0" y1="44" x2="640" y2="44" stroke={NEON} strokeOpacity="0.25" />
         <text x="24" y="28" fill={AMBER} fontSize="11" letterSpacing="3">▍WAZUH v4.14 — SECURITY EVENTS</text>
         <circle cx="560" cy="23" r="4" fill={NEON} />
@@ -177,88 +177,17 @@ function WazuhBanner() {
   )
 }
 
-/* ── OP-03 VULNSCOPE — ZAP scan over a Flask login app, alerts triaged ── */
-function VulnscopeBanner() {
-  const alerts = [
-    { c: AMBER, w: 96, tag: 'SQLi — FALSE +', tc: AMBER, strike: true },
-    { c: AMBER, w: 78, tag: 'CSP header', tc: DIM },
-    { c: NEON, w: 88, tag: 'CSRF — low conf', tc: DIM },
-    { c: NEON, w: 64, tag: 'cookie flags', tc: DIM },
-  ]
-  return (
-    <svg {...svgProps} aria-label="OWASP ZAP scan of a Flask login app with triaged alert list">
-      <GridBase id="vs" />
-      <g fontFamily={MONO}>
-        {/* browser window with login form */}
-        <g transform="translate(40,70)">
-          <rect width="330" height="260" rx="4" fill="rgba(9,17,13,0.9)" stroke={NEON} strokeOpacity="0.45" />
-          <line x1="0" y1="32" x2="330" y2="32" stroke={NEON} strokeOpacity="0.3" />
-          <circle cx="18" cy="16" r="4" fill={RED} fillOpacity="0.7" />
-          <circle cx="34" cy="16" r="4" fill={AMBER} fillOpacity="0.7" />
-          <circle cx="50" cy="16" r="4" fill={NEON} fillOpacity="0.7" />
-          <rect x="70" y="9" width="180" height="14" rx="2" fill={NEON} fillOpacity="0.08" />
-          <text x="78" y="20" fill={DIM} fontSize="9">https://target.local/login</text>
-
-          {/* login form */}
-          <text x="40" y="76" fill={HEADING} fontSize="13" fontWeight="600">SIGN IN</text>
-          <rect x="40" y="92" width="250" height="26" rx="2" fill={PANEL} stroke={NEON} strokeOpacity="0.35" />
-          <text x="50" y="109" fill={DIM} fontSize="9">username</text>
-          <rect x="40" y="130" width="250" height="26" rx="2" fill={PANEL} stroke={NEON} strokeOpacity="0.35" />
-          <text x="50" y="147" fill={DIM} fontSize="9">••••••••</text>
-          <rect x="40" y="170" width="250" height="28" rx="2" fill={NEON} fillOpacity="0.85" />
-          <text x="165" y="188" textAnchor="middle" fill={PANEL} fontSize="11" fontWeight="700" letterSpacing="2">LOGIN</text>
-          <text x="40" y="230" fill={NEON} fontSize="9" opacity="0.7">SELECT * FROM users WHERE name = %s  ← parameterized</text>
-
-          {/* scan sweep beam */}
-          <rect x="0" y="118" width="330" height="3" fill={AMBER} fillOpacity="0.8" />
-          <rect x="0" y="121" width="330" height="26" fill={AMBER} fillOpacity="0.08" />
-        </g>
-
-        {/* crosshair over the form */}
-        <g transform="translate(205,205)" stroke={AMBER} strokeOpacity="0.9" fill="none">
-          <circle r="30" strokeDasharray="6 6" />
-          <line x1="-42" y1="0" x2="-18" y2="0" />
-          <line x1="18" y1="0" x2="42" y2="0" />
-          <line x1="0" y1="-42" x2="0" y2="-18" />
-          <line x1="0" y1="18" x2="0" y2="42" />
-        </g>
-
-        {/* ZAP alert triage panel */}
-        <g transform="translate(410,70)">
-          <rect width="196" height="260" rx="4" fill="rgba(9,17,13,0.9)" stroke={AMBER} strokeOpacity="0.4" />
-          <text x="16" y="28" fill={AMBER} fontSize="10" letterSpacing="2">▍ZAP ALERTS — 4</text>
-          <line x1="0" y1="40" x2="196" y2="40" stroke={AMBER} strokeOpacity="0.25" />
-          {alerts.map((a, i) => (
-            <g key={i} transform={`translate(16, ${62 + i * 46})`}>
-              <circle cx="4" cy="4" r="4" fill={a.c} />
-              <rect x="18" y="0" width={a.w} height="8" rx="2" fill={a.c} fillOpacity="0.3" />
-              <text x="18" y="26" fill={a.tc} fontSize="9">{a.tag}</text>
-              {a.strike && <line x1="16" y1="23" x2="110" y2="23" stroke={AMBER} strokeOpacity="0.8" />}
-            </g>
-          ))}
-          <text x="16" y="250" fill={NEON} fontSize="9">0 exploitable · report filed ✓</text>
-        </g>
-
-        {/* header */}
-        <text x="40" y="46" fill={AMBER} fontSize="11" letterSpacing="3">▍OWASP ZAP — ACTIVE SCAN</text>
-        <text x="606" y="46" textAnchor="end" fill={DIM} fontSize="10">spider: 100%</text>
-      </g>
-    </svg>
-  )
-}
-
 const banners = {
   promptshield: PromptShieldBanner,
   wazuh: WazuhBanner,
-  vulnscope: VulnscopeBanner,
 }
 
 export default function ProjectBanner({ project }) {
   const Banner = banners[project.banner]
   if (Banner) return <Banner />
   return (
-    <div className="hud-stripes flex h-full w-full items-center justify-center">
-      <div className="px-5 text-center font-mono text-[11px] text-dim">[ {project.imgLabel} ]</div>
+    <div className="flex h-full w-full items-center justify-center border border-line bg-bg1">
+      <div className="px-5 text-center font-mono text-[11px] text-lo">[ {project.imgLabel} ]</div>
     </div>
   )
 }

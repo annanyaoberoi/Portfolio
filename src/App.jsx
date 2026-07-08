@@ -1,57 +1,43 @@
-import { useEffect } from 'react'
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
-import Navbar from './components/Navbar'
+import Nav from './components/Nav'
+import Boot from './components/Boot'
+import Cursor from './components/Cursor'
+import ScrollProgress from './components/ScrollProgress'
+import Hero from './components/Hero'
+import About from './components/About'
+import Experience from './components/Experience'
+import Projects from './components/Projects'
+import Skills from './components/Skills'
+import Contact from './components/Contact'
 import Footer from './components/Footer'
-import MatrixRain from './components/MatrixRain'
-import Scanlines from './components/Scanlines'
-import PageTransition from './components/PageTransition'
-import { ToastProvider } from './components/AchievementToast'
-import Home from './pages/Home'
-import Projects from './pages/Projects'
-import ProjectDetail from './pages/ProjectDetail'
-import Resume from './pages/Resume'
-import Contact from './pages/Contact'
-import NotFound from './pages/NotFound'
+import ScanSweep from './components/ScanSweep'
 
-function ScrollToTop() {
-  const { pathname } = useLocation()
-  useEffect(() => window.scrollTo(0, 0), [pathname])
-  return null
-}
-
-function AnimatedRoutes() {
-  const location = useLocation()
-  return (
-    // Keyed by pathname so every route change remounts through the
-    // "level load" enter transition (fadeUp + scan-wipe + decrypt text).
-    <PageTransition key={location.pathname}>
-      <Routes location={location}>
-        <Route path="/" element={<Home />} />
-        <Route path="/projects" element={<Projects />} />
-        <Route path="/projects/:slug" element={<ProjectDetail />} />
-        <Route path="/resume" element={<Resume />} />
-        <Route path="/contact" element={<Contact />} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
-    </PageTransition>
-  )
-}
-
+/* Single-page scroll narrative: hero → about → experience → projects →
+   skills → contact. The 1px vertical rule down the left gutter is "the
+   trail" — every section attaches to it as an entry in one continuous log. */
 export default function App() {
   return (
-    <BrowserRouter>
-      <ToastProvider>
-        <MatrixRain />
-        <div className="relative z-[1] flex min-h-screen flex-col">
-          <ScrollToTop />
-          <Navbar />
-          <div className="flex-1">
-            <AnimatedRoutes />
-          </div>
-          <Footer />
+    <>
+      <Boot />
+      <Cursor />
+      <ScrollProgress />
+      <Nav />
+      <ScanSweep />
+      <main>
+        <Hero />
+        <div className="relative mx-auto max-w-6xl px-5 md:px-8">
+          {/* the audit-trail gutter rule (desktop only) */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-y-0 left-8 hidden w-px bg-line md:block"
+          />
+          <About />
+          <Experience />
+          <Projects />
+          <Skills />
+          <Contact />
         </div>
-        <Scanlines />
-      </ToastProvider>
-    </BrowserRouter>
+      </main>
+      <Footer />
+    </>
   )
 }

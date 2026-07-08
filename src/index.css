@@ -1,42 +1,51 @@
 @import 'tailwindcss';
 
+/* AO.SEC design tokens — "security log" system, v2 playful/hacker edition.
+   Neutrals carry the page; cyan is the signal, amber is the alert. */
 @theme {
-  --color-void: #05090d;
-  --color-panel: #0a1410;
-  --color-panel-glass: rgba(9, 17, 13, 0.85);
-  --color-panel-deep: #09110d;
-  --color-neon: #3df58c;
-  --color-neon-dim: #1e9b57;
-  --color-amber: #ffc15e;
-  --color-heading: #eff7f2;
-  --color-body: #d6e2dc;
-  --color-muted: #9fb4a9;
-  --color-dim: #7c948a;
-  --color-dimmest: #556b60;
-  --color-critical: #ff5c5c;
+  --color-bg0: #0a0a0f;
+  --color-bg1: #101018;
+  --color-bg2: #161622;
+  --color-line: #232334;
+  --color-hi: #e8eaf2;
+  --color-lo: #8a92a6;
+  --color-accent: #3ee0f0;
+  --color-amber: #c9a227;
+  --color-ok: #4ade80;
+  --color-critical: #ff6b6b;
 
-  --font-display: 'Chakra Petch', sans-serif;
-  --font-mono: 'IBM Plex Mono', monospace;
-  --font-sans: 'IBM Plex Sans', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  --font-display: 'Space Grotesk', 'IBM Plex Sans', system-ui, sans-serif;
 
-  --ease-game: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  /* keep anchor targets clear of the fixed 56px nav */
+  scroll-padding-top: 80px;
 }
 
 html,
 body {
   margin: 0;
   padding: 0;
-  background: #05090d;
+  background: #0a0a0f;
 }
 
 body {
-  color: var(--color-body);
+  color: var(--color-hi);
   font-family: var(--font-sans);
   font-size: 16px;
-  line-height: 1.6;
+  line-height: 1.65;
+  /* parallax ghosts and title drift must never cause a horizontal scrollbar */
+  overflow-x: clip;
+  /* faint blueprint grid — texture, not decoration */
   background-image:
-    radial-gradient(ellipse 900px 500px at 70% -10%, rgba(61, 245, 140, 0.06), transparent),
-    radial-gradient(ellipse 700px 400px at 10% 110%, rgba(255, 193, 94, 0.04), transparent);
+    linear-gradient(rgba(62, 224, 240, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(62, 224, 240, 0.025) 1px, transparent 1px);
+  background-size: 56px 56px;
 }
 
 * {
@@ -44,17 +53,75 @@ body {
 }
 
 ::selection {
-  background: rgba(61, 245, 140, 0.35);
-  color: #05090d;
+  background: var(--color-accent);
+  color: #0a0a0f;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
 }
 
 input:focus,
 textarea:focus {
   outline: none;
-  border-color: #3df58c !important;
-  box-shadow:
-    0 0 0 1px #3df58c,
-    0 0 18px rgba(61, 245, 140, 0.25) !important;
+  border-color: var(--color-accent) !important;
+  box-shadow: 0 0 0 1px var(--color-accent);
+}
+
+/* ── Typography toys ─────────────────────────────────────────── */
+
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(232, 234, 242, 0.65);
+}
+.text-outline-accent {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--color-accent);
+}
+
+/* ── Motion grammar ──────────────────────────────────────────────
+   .reveal gets .in from an IntersectionObserver (fires once). */
+
+.reveal .draw-rule {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease-out;
+}
+.reveal.in .draw-rule {
+  transform: scaleX(1);
+}
+
+.reveal .reveal-item {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.4s ease-out,
+    transform 0.4s ease-out;
+  transition-delay: calc(120ms + var(--i, 0) * 70ms);
+}
+.reveal.in .reveal-item {
+  opacity: 1;
+  transform: none;
+}
+
+/* split-text mask reveal: letters rise out of an overflow-hidden line.
+   Triggered by .in (scroll) or .split-in (imperative, e.g. hero after boot) */
+.split-line {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+.split-line > span {
+  display: inline-block;
+  transform: translateY(115%);
+  transition: transform 0.7s var(--ease-out-expo);
+  transition-delay: calc(var(--d, 0) * 35ms);
+  will-change: transform;
+}
+.reveal.in .split-line > span,
+.split-in .split-line > span {
+  transform: none;
 }
 
 @keyframes blink {
@@ -68,29 +135,214 @@ textarea:focus {
   }
 }
 
-@keyframes fadeUp {
+.cursor-block {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.05em;
+  vertical-align: text-bottom;
+  background: var(--color-accent);
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes dot-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+.dot-pulse {
+  animation: dot-pulse 2.5s ease-in-out infinite;
+}
+
+/* ambient scan-sweep — one 1px line drifting down every ~20s */
+@keyframes sweep {
+  from {
+    transform: translateY(-2px);
+  }
+  to {
+    transform: translateY(100vh);
+  }
+}
+.scan-sweep {
+  animation: sweep 20s linear infinite;
+}
+
+/* ── Glitch (hover-only, subtle amplitude) ───────────────────── */
+
+.glitch {
+  position: relative;
+  display: inline-block;
+}
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.glitch:hover::before {
+  opacity: 0.8;
+  color: var(--color-accent);
+  animation: glitch-a 0.45s steps(3) infinite;
+  clip-path: polygon(0 15%, 100% 15%, 100% 40%, 0 40%);
+}
+.glitch:hover::after {
+  opacity: 0.8;
+  color: var(--color-critical);
+  animation: glitch-b 0.45s steps(3) infinite reverse;
+  clip-path: polygon(0 60%, 100% 60%, 100% 85%, 0 85%);
+}
+@keyframes glitch-a {
+  0% {
+    transform: translate(-3px, -1px);
+  }
+  50% {
+    transform: translate(2px, 1px);
+  }
+  100% {
+    transform: translate(-1px, 2px);
+  }
+}
+@keyframes glitch-b {
+  0% {
+    transform: translate(3px, 1px);
+  }
+  50% {
+    transform: translate(-2px, -1px);
+  }
+  100% {
+    transform: translate(1px, -2px);
+  }
+}
+
+/* ── Marquee ─────────────────────────────────────────────────── */
+
+.marquee {
+  overflow: hidden;
+  white-space: nowrap;
+}
+.marquee-track {
+  display: inline-flex;
+  width: max-content;
+  animation: marquee 24s linear infinite;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ── Boot overlay ────────────────────────────────────────────── */
+
+@keyframes boot-line {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
   }
 }
-
-/* Striped "classified" placeholder surface used across panels */
-.hud-stripes {
-  background:
-    repeating-linear-gradient(
-      -45deg,
-      rgba(61, 245, 140, 0.05) 0 10px,
-      rgba(61, 245, 140, 0.02) 10px 20px
-    ),
-    #0a1410;
+.boot-line {
+  opacity: 0;
+  animation: boot-line 0.22s ease-out forwards;
 }
 
-/* CRT scanline overlay */
-.scanlines {
-  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.12) 0 1px, transparent 1px 3px);
+/* ── Custom cursor (fine pointers only; native cursor hidden) ── */
+
+@media (pointer: fine) {
+  body.has-cursor,
+  body.has-cursor a,
+  body.has-cursor button {
+    cursor: none;
+  }
+}
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 90;
+  pointer-events: none;
+  border-radius: 9999px;
+  will-change: transform;
+}
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--color-accent);
+}
+.cursor-ring {
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(62, 224, 240, 0.55);
+  transition:
+    width 0.2s ease,
+    height 0.2s ease,
+    border-color 0.2s ease;
+}
+.cursor-ring.is-hover {
+  width: 56px;
+  height: 56px;
+  border-color: var(--color-accent);
+}
+
+/* accordion: grid-rows trick, content fades in after height settles */
+.acc {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s ease-out;
+}
+.acc.open {
+  grid-template-rows: 1fr;
+}
+.acc > .acc-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+.acc .acc-body {
+  opacity: 0;
+  transition: opacity 0.25s ease-out 0.1s;
+}
+.acc.open .acc-body {
+  opacity: 1;
+}
+
+/* reduced motion: everything simply is there */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal .reveal-item,
+  .reveal .draw-rule,
+  .split-line > span {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .cursor-block,
+  .dot-pulse,
+  .marquee-track,
+  .glitch::before,
+  .glitch::after {
+    animation: none !important;
+  }
+  .scan-sweep,
+  .cursor-dot,
+  .cursor-ring {
+    display: none !important;
+  }
+  .boot-line {
+    animation: none !important;
+    opacity: 1;
+  }
+  .acc,
+  .acc .acc-body {
+    transition: none !important;
+  }
 }

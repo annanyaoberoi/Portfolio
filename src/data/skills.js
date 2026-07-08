@@ -1,11 +1,37 @@
-// XP-bar skills — pct drives bar width, lvl is the displayed level.
-export const skills = [
-  { name: 'Python & DSA', pct: 90, lvl: 9 },
-  { name: 'Data Analytics (Power BI · SQL)', pct: 85, lvl: 8 },
-  { name: 'Cybersecurity & Threat Detection', pct: 80, lvl: 8 },
-  { name: 'Machine Learning & NLP', pct: 75, lvl: 7 },
-  { name: 'Web Development', pct: 70, lvl: 7 },
+// Capability matrix — evidence, not scores. Domains follow the resume's
+// skill categories; each row cross-references the case file that proves it.
+export const matrix = [
+  {
+    domain: 'Cybersecurity & Threat Detection',
+    tools: 'Network Security · Wazuh · Threat Detection · MITRE ATT&CK',
+    caseNum: '02',
+    caseSlug: 'wazuh-siem-homelab',
+  },
+  {
+    domain: 'AI & LLM Security',
+    tools: 'NLP · input classification · adversarial pattern detection',
+    caseNum: '01',
+    caseSlug: 'promptshield',
+  },
+  {
+    domain: 'Languages & CS Core',
+    tools: 'Python · Java · C++ · SQL · Data Structures · OOP',
+    caseNum: '04',
+    caseSlug: 'bank-management-system',
+  },
+  {
+    domain: 'Data & BI',
+    tools: 'Power BI · Excel · MySQL · Data Visualization',
+    caseNum: '05',
+    caseSlug: 'powerbi-analytics-dashboard',
+  },
+  {
+    domain: 'Machine Learning & NLP',
+    tools: 'scikit-learn · TF-IDF · Python · Google Colab',
+    caseNum: '03',
+    caseSlug: 'fake-news-detection',
+  },
 ]
 
 export const alsoEquipped =
-  'Power BI · MySQL · Wazuh · Git/GitHub · GCP · Excel · Java · C++'
+  'GCP · Git/GitHub · DBMS · Software Engineering · Data Analysis · Excel'

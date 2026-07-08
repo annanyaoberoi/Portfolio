@@ -1,11 +1,24 @@
-// Dossier page content — deployments (quest log), training, certifications.
-
-export const quests = [
+// The trail — audit-trail entries, most significant first. `marker: 'amber'`
+// flags the credential that matters most to a security-hiring audience.
+export const trail = [
   {
     years: 'DEC 2025 — JAN 2026',
     title: 'Cybersecurity Intern',
     org: 'Airports Authority of India',
-    desc: 'Monitored network security systems and analyzed logs with Wazuh to detect threats and vulnerabilities on live airport infrastructure. Identified security risks and improved monitoring processes.',
+    desc: 'Deployed and configured Wazuh SIEM to monitor endpoint security, analyze event logs, and detect real-time threats across a live production network. Investigated alerts, identified infrastructure vulnerabilities, and documented findings for incident response — collaborating with the network security team on SOC workflows.',
+    marker: 'amber',
+  },
+  {
+    years: '2023 — 2027',
+    title: 'B.Tech CSE (AI & ML)',
+    org: 'SRM Institute of Science and Technology',
+    desc: 'CGPA 9.38/10 — ranked in the top 10 students of the class. Specializing in AI & ML with a parallel focus on cybersecurity and data analytics.',
+  },
+  {
+    years: '2023 — 2025',
+    title: 'Certifications',
+    org: 'Fortinet NSE 1–3 · Google Cloud GenAI · Forage job simulations',
+    desc: 'Accenture Software Engineering, Tata GenAI Data Analytics, British Airways Data Science, and Deloitte Data Analytics virtual programs — plus Google Cloud’s Intro to Generative AI and Fortinet NSE 1–3 cybersecurity fundamentals.',
   },
   {
     years: 'DEC 2024 — JAN 2025',
@@ -14,24 +27,9 @@ export const quests = [
     desc: 'Community outreach and social welfare initiatives — supporting underprivileged communities through organized NGO activities.',
   },
   {
-    years: '2023 — 2027',
-    title: 'B.Tech CSE (AI & ML)',
-    org: 'SRM Institute of Science and Technology',
-    desc: 'CGPA 9.34/10 — ranked in the top 10 students of the class. Specializing in AI & ML with side quests in cybersecurity and data analytics.',
-  },
-]
-
-export const training = [
-  {
-    title: 'B.Tech — Computer Science & Engineering (AI & ML)',
-    meta: 'SRM INSTITUTE OF SCIENCE AND TECHNOLOGY · 2023 – 2027 · CGPA 9.34',
-  },
-  {
+    years: '2021 — 2023',
     title: 'Class XII (83.2%) · Class X (90.0%)',
-    meta: "QUEEN'S CONVENT SCHOOL, DELHI · CBSE · 2021 – 2023",
-  },
-  {
-    title: 'Fortinet NSE 1–3 · Google Cloud GenAI · Forage Sims',
-    meta: 'CERTIFICATIONS — ACCENTURE · TATA GENAI · BRITISH AIRWAYS · DELOITTE',
+    org: "Queen's Convent School, Delhi · CBSE",
+    desc: null,
   },
 ]
